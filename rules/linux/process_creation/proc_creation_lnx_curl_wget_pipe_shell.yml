@@ -1,0 +1,31 @@
+title: Remote Script Piped To Shell
+id: 297c7fa0-f60c-55fc-8a26-ef76bdac6c3b
+status: experimental
+description: Detects curl or wget output piped into a shell interpreter (curl | sh).
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.command-and-control
+- attack.t1105
+- attack.execution
+- attack.t1059.004
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_dl:
+        CommandLine|contains:
+        - 'curl '
+        - 'wget '
+    selection_pipe:
+        CommandLine|contains:
+        - '| sh'
+        - '|sh'
+        - '| bash'
+        - '|bash'
+        - '| sudo bash'
+        - '| sudo sh'
+    condition: all of selection_*
+falsepositives:
+- Official installers that document curl | sh (rustup, Homebrew, k3s...)
+level: medium
