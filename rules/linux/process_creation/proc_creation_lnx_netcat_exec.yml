@@ -1,0 +1,29 @@
+title: Netcat Spawning A Shell
+id: 22c7b8d7-a241-5602-ba27-9b9f210eafc9
+status: experimental
+description: Detects netcat/ncat started with -e or -c to bind or connect a shell.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.execution
+- attack.t1059.004
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith:
+        - /nc
+        - /ncat
+        - /netcat
+        - /nc.traditional
+    selection_flag:
+        CommandLine|contains:
+        - ' -e '
+        - ' -c '
+        - --exec
+        - --sh-exec
+    condition: all of selection_*
+falsepositives:
+- Unlikely
+level: high
