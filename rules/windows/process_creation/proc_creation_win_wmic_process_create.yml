@@ -1,0 +1,23 @@
+title: WMIC Process Call Create
+id: 7ce5aa9f-2b34-5993-97e8-9e37e7001bd4
+status: experimental
+description: Detects wmic process call create, local or remote (/node:).
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.execution
+- attack.t1047
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        Image|endswith: \wmic.exe
+        CommandLine|contains|all:
+        - process
+        - call
+        - create
+    condition: selection
+falsepositives:
+- Old admin scripts
+level: medium
