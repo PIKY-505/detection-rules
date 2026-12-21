@@ -1,0 +1,29 @@
+title: Rundll32 Running Script Or Without Arguments
+id: 0ab22941-4426-57fe-9d6a-9f039536e1b9
+status: experimental
+description: 'Detects rundll32 with javascript:/vbscript: in the command line, or started with no arguments (common for injected beacons).'
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.stealth
+- attack.t1218.011
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith: \rundll32.exe
+    selection_script:
+        CommandLine|contains:
+        - 'javascript:'
+        - 'vbscript:'
+        - mshtml,RunHTMLApplication
+    selection_noargs:
+        CommandLine|endswith:
+        - rundll32.exe
+        - rundll32.exe"
+        - rundll32
+    condition: selection_img and 1 of selection_script or selection_img and selection_noargs
+falsepositives:
+- Unlikely
+level: high
