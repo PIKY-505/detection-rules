@@ -1,0 +1,24 @@
+title: Socat Executing A Program
+id: 903155e3-be10-5643-b3f8-b45d67cd9024
+status: experimental
+description: Detects socat with EXEC or SYSTEM addresses, used for reverse/bind shells and port relays.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.execution
+- attack.t1059.004
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection:
+        Image|endswith: /socat
+        CommandLine|contains:
+        - 'exec:'
+        - 'EXEC:'
+        - 'system:'
+        - 'SYSTEM:'
+    condition: selection
+falsepositives:
+- Rare admin use
+level: high
