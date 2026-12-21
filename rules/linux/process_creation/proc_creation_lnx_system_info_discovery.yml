@@ -1,0 +1,26 @@
+title: Host Fingerprinting Commands
+id: 62fa0f35-7da5-55f1-a501-7becc8529121
+status: experimental
+description: 'Detects uname -a, hostnamectl and /etc/os-release reads. Informational: useful to correlate with other alerts.'
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.discovery
+- attack.t1082
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_uname:
+        Image|endswith: /uname
+        CommandLine|contains: ' -a'
+    selection_os:
+        CommandLine|contains:
+        - /etc/os-release
+        - /etc/redhat-release
+        - /etc/issue
+        - /proc/version
+    condition: 1 of selection_*
+falsepositives:
+- Very common in scripts; use only for correlation
+level: informational
