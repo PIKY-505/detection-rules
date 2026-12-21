@@ -1,0 +1,22 @@
+title: NTDS.dit Copied With Ntdsutil
+id: dcf60b4c-5ad3-5ec5-85db-25065ccc5921
+status: experimental
+description: Detects ntdsutil creating an IFM copy of the AD database.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.credential-access
+- attack.t1003.003
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        Image|endswith: \ntdsutil.exe
+        CommandLine|contains:
+        - ifm
+        - create full
+    condition: selection
+falsepositives:
+- Promoting a DC from media (planned)
+level: critical
