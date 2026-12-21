@@ -1,0 +1,26 @@
+title: Shell Interpreter Making Outbound Connection
+id: 590d164b-02bd-527f-9a81-b947c7ffd76b
+status: experimental
+description: Detects bash/sh/zsh itself opening a network connection, the network side of a /dev/tcp reverse shell.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.execution
+- attack.t1059.004
+- attack.command-and-control
+- attack.t1071
+logsource:
+    product: linux
+    category: network_connection
+detection:
+    selection:
+        Image|endswith:
+        - /bash
+        - /sh
+        - /dash
+        - /zsh
+        Initiated: 'true'
+    condition: selection
+falsepositives:
+- Scripts using /dev/tcp for port checks
+level: high
