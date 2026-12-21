@@ -1,0 +1,23 @@
+title: Nsenter Into Host PID 1 Namespaces
+id: 6d1ebd3e-5f48-55aa-b4d7-3ddb15212f60
+status: experimental
+description: Detects nsenter targeting PID 1 with mount namespace, which drops a container process onto the host.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.privilege-escalation
+- attack.t1611
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection:
+        Image|endswith: /nsenter
+        CommandLine|contains:
+        - -t 1
+        - --target 1
+        - --target=1
+    condition: selection
+falsepositives:
+- Node debugging by cluster administrators
+level: high
