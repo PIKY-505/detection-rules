@@ -1,0 +1,29 @@
+title: Scheduled Task Created (Security Log)
+id: 58dd4707-ed48-504d-85ee-a07ae42f7ee1
+status: experimental
+description: Detects event 4698 when the task action points to a user-writable path or a script host.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.t1053.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4698
+    selection_content:
+        TaskContent|contains:
+        - \AppData\
+        - \Temp\
+        - \Users\Public\
+        - powershell
+        - cmd.exe /c
+        - mshta
+        - wscript
+        - rundll32
+    condition: selection and selection_content
+falsepositives:
+- Per-user updaters
+level: medium
