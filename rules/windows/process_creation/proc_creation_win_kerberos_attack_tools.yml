@@ -1,0 +1,28 @@
+title: Kerberos Attack Tool Command Line
+id: 2df8e3b8-8e89-5cf4-8c27-33df5703027c
+status: experimental
+description: Detects Rubeus-style verbs and Impacket ticket scripts (kerberoast, asreproast, asktgt, s4u).
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.credential-access
+- attack.t1558.003
+- attack.t1558.004
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        CommandLine|contains:
+        - kerberoast
+        - asreproast
+        - ' asktgt '
+        - ' asktgs '
+        - ' s4u '
+        - ' ptt '
+        - GetUserSPNs
+        - GetNPUsers
+    condition: selection
+falsepositives:
+- Authorized AD assessments
+level: critical
