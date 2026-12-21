@@ -25,7 +25,14 @@ detection:
         - '|bash'
         - '| sudo bash'
         - '| sudo sh'
-    condition: all of selection_*
+    filter_optional_known_installers:
+        CommandLine|contains:
+        - sh.rustup.rs
+        - get.k3s.io
+        - install.python-poetry.org
+        - get.docker.com
+        - raw.githubusercontent.com/Homebrew/
+    condition: all of selection_* and not 1 of filter_optional_*
 falsepositives:
 - Official installers that document curl | sh (rustup, Homebrew, k3s...)
 level: medium
