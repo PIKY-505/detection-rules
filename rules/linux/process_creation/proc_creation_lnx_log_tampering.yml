@@ -1,0 +1,25 @@
+title: System Log Files Deleted Or Truncated
+id: be3c8ca4-f2bc-5442-beb1-ca2d1a505b2a
+status: experimental
+description: Detects rm, shred or truncate run against files in /var/log.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.defense-impairment
+- attack.t1685.006
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith:
+        - /rm
+        - /shred
+        - /truncate
+        - /unlink
+    selection_path:
+        CommandLine|contains: /var/log/
+    condition: all of selection_*
+falsepositives:
+- logrotate and its scripts (filter on the parent in your environment)
+level: medium
