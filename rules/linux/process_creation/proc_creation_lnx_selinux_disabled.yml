@@ -1,0 +1,27 @@
+title: SELinux Switched To Permissive Or Disabled
+id: 369725a6-0e6e-54dd-b62b-c207f6fd067b
+status: experimental
+description: Detects setenforce 0 or edits that set SELINUX=disabled/permissive. Relevant on Fedora/RHEL hosts.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.defense-impairment
+- attack.t1685
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_setenforce:
+        Image|endswith: /setenforce
+        CommandLine|contains:
+        - ' 0'
+        - ' Permissive'
+        - ' permissive'
+    selection_config:
+        CommandLine|contains:
+        - SELINUX=disabled
+        - SELINUX=permissive
+    condition: 1 of selection_*
+falsepositives:
+- Troubleshooting an AVC denial
+level: high
