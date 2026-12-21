@@ -1,0 +1,28 @@
+title: Certutil Used To Download Or Decode
+id: 188df883-5f2f-5cf9-8962-ec53d15cb5f6
+status: experimental
+description: Detects certutil -urlcache/-verifyctl downloads and -decode of payloads.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.command-and-control
+- attack.t1105
+- attack.stealth
+- attack.t1140
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith: \certutil.exe
+    selection_flag:
+        CommandLine|contains:
+        - urlcache
+        - verifyctl
+        - -decode
+        - /decode
+        - -decodehex
+    condition: all of selection_*
+falsepositives:
+- Rare legitimate use
+level: high
