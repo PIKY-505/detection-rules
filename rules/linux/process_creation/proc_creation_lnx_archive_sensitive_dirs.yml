@@ -1,0 +1,32 @@
+title: Archive Created From Sensitive Directories
+id: 635e40df-5bea-5412-93f4-2e9a7fa872c2
+status: experimental
+description: Detects tar/zip/7z packing /etc, /home, /root or ssh keys, a staging step before exfiltration.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.collection
+- attack.t1560.001
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith:
+        - /tar
+        - /zip
+        - /7z
+        - /7za
+        - /rar
+    selection_path:
+        CommandLine|contains:
+        - ' /etc'
+        - ' /home'
+        - ' /root'
+        - .ssh
+        - /var/lib/mysql
+        - /var/lib/pgsql
+    condition: all of selection_*
+falsepositives:
+- Backup jobs (filter on your backup user or parent)
+level: low
