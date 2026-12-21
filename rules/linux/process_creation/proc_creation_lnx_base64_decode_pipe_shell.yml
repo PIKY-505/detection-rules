@@ -1,0 +1,30 @@
+title: Base64 Decoded Payload Piped To Shell
+id: 2b627e8a-a0e5-52a4-8a9c-113468b61869
+status: experimental
+description: Detects a base64 decode whose output is piped straight into a shell, common in droppers and copy-paste payloads.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.stealth
+- attack.t1140
+- attack.execution
+- attack.t1059.004
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection:
+        CommandLine|contains:
+        - base64 -d
+        - base64 --decode
+        - base64 -D
+    selection_pipe:
+        CommandLine|contains:
+        - '| sh'
+        - '|sh'
+        - '| bash'
+        - '|bash'
+    condition: selection and selection_pipe
+falsepositives:
+- Install scripts that ship an encoded blob
+level: high
