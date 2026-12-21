@@ -1,0 +1,24 @@
+title: Network Scanner Executed
+id: eea36726-ccd8-5301-b321-eafa0eec5880
+status: experimental
+description: Detects nmap, masscan, rustscan or zmap.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.discovery
+- attack.t1046
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection:
+        Image|endswith:
+        - /nmap
+        - /masscan
+        - /rustscan
+        - /zmap
+        - /naabu
+    condition: selection
+falsepositives:
+- Network and security teams
+level: medium
