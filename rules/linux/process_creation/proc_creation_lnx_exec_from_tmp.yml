@@ -18,8 +18,9 @@ detection:
         - /tmp/
         - /var/tmp/
         - /dev/shm/
-    condition: selection
+    filter_optional_appimage:
+        Image|startswith: /tmp/.mount_
+    condition: selection and not 1 of filter_optional_*
 falsepositives:
 - Installers and self-extracting archives
-- JetBrains/VS Code helpers in some setups
 level: medium
