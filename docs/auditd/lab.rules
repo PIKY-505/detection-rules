@@ -1,0 +1,26 @@
+## Audit rules used in the lab to feed rules/linux/auditd/.
+## Install: sudo cp lab.rules /etc/audit/rules.d/50-detection-lab.rules && sudo augenrules --load
+## Keys match the ones the Sigma rules expect.
+
+# Sudoers changes (lnx_auditd_sudoers_modification)
+-w /etc/sudoers -p wa -k sudoers
+-w /etc/sudoers.d/ -p wa -k sudoers
+
+# Global preload (lnx_auditd_ld_so_preload)
+-w /etc/ld.so.preload -p wa -k ld_preload
+
+# PTRACE_ATTACH (0x10) and PTRACE_SEIZE (0x4206) (lnx_auditd_ptrace_attach)
+-a always,exit -F arch=b64 -S ptrace -F a0=0x10 -k ptrace_attach
+-a always,exit -F arch=b64 -S ptrace -F a0=0x4206 -k ptrace_attach
+
+# Kernel modules (lnx_auditd_kernel_module_load)
+-a always,exit -F arch=b64 -S init_module,finit_module -k modules
+
+# PAM (lnx_auditd_pam_modification)
+-w /etc/pam.d/ -p wa -k pam
+-w /usr/lib64/security/ -p wa -k pam
+
+# Shell startup files (lnx_auditd_shell_profile_modification)
+-w /etc/profile -p wa -k shell_profile
+-w /etc/profile.d/ -p wa -k shell_profile
+-w /etc/bashrc -p wa -k shell_profile
