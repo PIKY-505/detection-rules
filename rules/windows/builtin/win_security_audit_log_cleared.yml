@@ -1,0 +1,19 @@
+title: Security Audit Log Cleared
+id: 1d459afd-1030-553a-a335-2fce8f92493f
+status: experimental
+description: Detects event 1102 (the audit log was cleared).
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.defense-impairment
+- attack.t1685.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 1102
+    condition: selection
+falsepositives:
+- Lab resets
+level: high
