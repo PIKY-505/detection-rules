@@ -1,0 +1,25 @@
+title: Journald Logs Vacuumed
+id: ebc1d42b-99e5-51c6-a8af-53424587430a
+status: experimental
+description: Detects journalctl --vacuum-*/--rotate used to drop journal entries.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.defense-impairment
+- attack.t1685.006
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith: /journalctl
+    selection_cmd:
+        CommandLine|contains:
+        - --vacuum-time
+        - --vacuum-size
+        - --vacuum-files
+    condition: all of selection_*
+falsepositives:
+- Administrators may do this during maintenance
+- Disk-space cleanup scripts
+level: medium
