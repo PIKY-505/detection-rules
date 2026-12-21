@@ -1,0 +1,25 @@
+title: Process Spawned By PsExec Service
+id: c1cd9725-41f6-564f-923c-81151a8fd008
+status: experimental
+description: Detects child processes of PSEXESVC (and renamed variants of the same service binary).
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.execution
+- attack.t1569.002
+- attack.lateral-movement
+- attack.t1021.002
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        ParentImage|endswith:
+        - \PSEXESVC.exe
+        - \PAExec.exe
+        - \csexecsvc.exe
+        - \remcomsvc.exe
+    condition: selection
+falsepositives:
+- IT using PsExec for remote administration
+level: medium
