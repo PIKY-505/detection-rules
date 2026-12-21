@@ -1,0 +1,23 @@
+title: Windows Firewall Disabled With Netsh
+id: 4f383164-8265-5abe-892c-91ec8b63abc8
+status: experimental
+description: Detects netsh advfirewall set ... state off and the legacy opmode disable.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.defense-impairment
+- attack.t1686.003
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        Image|endswith: \netsh.exe
+        CommandLine|contains:
+        - state off
+        - opmode disable
+        - opmode mode=disable
+    condition: selection
+falsepositives:
+- Administrators may do this during maintenance
+level: high
