@@ -1,0 +1,28 @@
+title: Code Compiled Into Temporary Directory
+id: 88f3489d-f031-5c17-b2ed-429832476be0
+status: experimental
+description: Detects gcc/cc/clang producing output in /tmp or /dev/shm, typical of compiling a local exploit on target.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.stealth
+- attack.t1027.004
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith:
+        - /gcc
+        - /cc
+        - /clang
+        - /tcc
+    selection_out:
+        CommandLine|contains:
+        - -o /tmp/
+        - -o /dev/shm/
+        - -o /var/tmp/
+    condition: all of selection_*
+falsepositives:
+- Build tools that use /tmp for scratch files
+level: medium
