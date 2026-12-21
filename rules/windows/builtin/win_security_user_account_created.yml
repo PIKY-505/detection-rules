@@ -1,0 +1,20 @@
+title: Local Or Domain User Account Created
+id: 5a73ed89-0bae-5f6a-b912-517fd94767f5
+status: experimental
+description: Detects event 4720 (user account created).
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.t1136
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4720
+    condition: selection
+falsepositives:
+- Administrators may do this during maintenance
+- Identity provisioning systems
+level: low
