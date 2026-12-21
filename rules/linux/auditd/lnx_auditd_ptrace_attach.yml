@@ -1,0 +1,27 @@
+title: Process Attached With Ptrace
+id: a435aec4-93a1-59b7-a28b-e5c4ec3710cb
+status: experimental
+description: Detects PTRACE_ATTACH/PTRACE_SEIZE, used for process injection and credential dumping. Needs the ptrace_attach audit rules from docs/auditd/lab.rules.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.stealth
+- attack.privilege-escalation
+- attack.t1055.008
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: SYSCALL
+        key: ptrace_attach
+    filter_main_debuggers:
+        exe|endswith:
+        - /gdb
+        - /strace
+        - /ltrace
+        - /lldb
+    condition: selection and not filter_main_debuggers
+falsepositives:
+- Debuggers and crash reporters
+level: medium
