@@ -1,0 +1,26 @@
+title: LSASS Memory Dump Via LOLBin Or Procdump
+id: 7d8592b3-c4e9-5a7b-9918-a04e46e0a002
+status: experimental
+description: Detects comsvcs.dll MiniDump through rundll32 and procdump targeting lsass.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.credential-access
+- attack.t1003.001
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_comsvcs:
+        CommandLine|contains|all:
+        - comsvcs
+        - MiniDump
+    selection_procdump:
+        Image|endswith:
+        - \procdump.exe
+        - \procdump64.exe
+        CommandLine|contains: lsass
+    condition: 1 of selection_*
+falsepositives:
+- Support engineers collecting crash dumps (should be rare and announced)
+level: critical
