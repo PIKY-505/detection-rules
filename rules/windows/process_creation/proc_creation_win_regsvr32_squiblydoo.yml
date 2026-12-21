@@ -1,0 +1,27 @@
+title: Regsvr32 Loading Remote Scriptlet
+id: 898e6da2-af47-503e-b194-b73774cfb833
+status: experimental
+description: Detects regsvr32 /i:<url> scrobj.dll (Squiblydoo).
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.stealth
+- attack.t1218.010
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        Image|endswith: \regsvr32.exe
+        CommandLine|contains|all:
+        - '/i:'
+        - scrobj
+    selection_url:
+        Image|endswith: \regsvr32.exe
+        CommandLine|contains:
+        - http://
+        - https://
+    condition: 1 of selection*
+falsepositives:
+- Unlikely
+level: high
