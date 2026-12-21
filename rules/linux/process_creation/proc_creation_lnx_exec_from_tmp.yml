@@ -1,0 +1,25 @@
+title: Binary Executed From World-Writable Directory
+id: e26c200c-add5-5b0c-a5ed-b294e279879e
+status: experimental
+description: Detects processes whose image lives in /tmp, /var/tmp or /dev/shm.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.execution
+- attack.t1059
+- attack.stealth
+- attack.t1036
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection:
+        Image|startswith:
+        - /tmp/
+        - /var/tmp/
+        - /dev/shm/
+    condition: selection
+falsepositives:
+- Installers and self-extracting archives
+- JetBrains/VS Code helpers in some setups
+level: medium
