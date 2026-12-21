@@ -1,0 +1,25 @@
+title: SSH Dynamic Or Remote Port Forwarding
+id: 20c7ab98-b4de-5c94-b90b-8f41c115a14d
+status: experimental
+description: Detects ssh started with -D (SOCKS proxy) or -R (reverse forward) without an interactive session.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.command-and-control
+- attack.t1572
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith: /ssh
+    selection_fwd:
+        CommandLine|contains:
+        - ' -D '
+        - ' -R '
+        - -fN
+        - -Nf
+    condition: all of selection_*
+falsepositives:
+- Administrators using SSH tunnels
+level: low
