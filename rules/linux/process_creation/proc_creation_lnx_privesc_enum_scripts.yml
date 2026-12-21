@@ -1,0 +1,27 @@
+title: Privilege Escalation Enumeration Script
+id: 906faf38-3cfe-5d1b-a2df-1cca0bbac17c
+status: experimental
+description: Detects well-known Linux enumeration scripts (linpeas, LinEnum, linux-exploit-suggester, pspy).
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.discovery
+- attack.t1082
+- attack.t1083
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection:
+        CommandLine|contains:
+        - linpeas
+        - LinEnum
+        - linux-exploit-suggester
+        - les.sh
+        - pspy64
+        - pspy32
+        - lse.sh
+    condition: selection
+falsepositives:
+- Authorized audits
+level: high
