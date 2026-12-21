@@ -1,0 +1,26 @@
+title: File Uploaded With Curl
+id: 1fe0720c-dda6-5786-95b6-8d0a4a66a70e
+status: experimental
+description: Detects curl uploading a local file (-T, --upload-file, -F field=@file, --data-binary @file).
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.exfiltration
+- attack.t1048
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith: /curl
+    selection_upload:
+        CommandLine|contains:
+        - ' -T '
+        - --upload-file
+        - =@/
+        - --data-binary @
+        - -d @
+    condition: all of selection_*
+falsepositives:
+- Scripts publishing build artifacts or backups
+level: low
