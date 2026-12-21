@@ -1,0 +1,28 @@
+title: Logon With Explicit Credentials From Script Host
+id: 1cafc58e-8e0c-51df-88c6-7d6b03cd9570
+status: experimental
+description: Detects event 4648 (explicit credentials) where the calling process is a shell or script host.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.lateral-movement
+- attack.t1021
+- attack.stealth
+- attack.t1078
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4648
+        ProcessName|endswith:
+        - \powershell.exe
+        - \pwsh.exe
+        - \cmd.exe
+        - \wscript.exe
+        - \cscript.exe
+        - \runas.exe
+    condition: selection
+falsepositives:
+- Administrators using runas
+level: low
