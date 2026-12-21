@@ -22,3 +22,7 @@ jobs:
         run: python tools/validate_rules.py rules
       - name: Sigma specification
         run: sigma check --fail-on-error --fail-on-issues rules
+      - name: Coverage report is up to date
+        run: |
+          python tools/coverage.py rules docs/coverage.md
+          git diff --exit-code docs/coverage.md || { echo "::error::run 'make coverage' and commit docs/coverage.md"; exit 1; }
