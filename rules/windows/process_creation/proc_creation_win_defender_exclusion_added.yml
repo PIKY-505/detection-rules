@@ -1,0 +1,27 @@
+title: Defender Exclusion Added Via PowerShell
+id: d0b2339d-6a5a-5df0-9873-be7e91e64383
+status: experimental
+description: Detects Add-MpPreference/Set-MpPreference adding path, process or extension exclusions.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.defense-impairment
+- attack.t1685
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        CommandLine|contains:
+        - Add-MpPreference
+        - Set-MpPreference
+    selection_excl:
+        CommandLine|contains:
+        - ExclusionPath
+        - ExclusionProcess
+        - ExclusionExtension
+        - ExclusionIpAddress
+    condition: selection and selection_excl
+falsepositives:
+- Developer tooling installers (some add exclusions for build folders)
+level: medium
