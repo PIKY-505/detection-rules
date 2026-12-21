@@ -1,0 +1,27 @@
+title: Audit Daemon Stopped Or Rules Deleted
+id: 1b17ccfe-8ed3-5659-8641-d7efb2787865
+status: experimental
+description: Detects auditd being stopped or all audit rules removed with auditctl -D.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.defense-impairment
+- attack.t1685.004
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_auditctl:
+        Image|endswith: /auditctl
+        CommandLine|contains:
+        - ' -D'
+        - ' -e 0'
+    selection_service:
+        CommandLine|contains:
+        - stop auditd
+        - disable auditd
+        - service auditd stop
+    condition: 1 of selection_*
+falsepositives:
+- Reloading audit rules (auditctl -D followed by -R)
+level: high
