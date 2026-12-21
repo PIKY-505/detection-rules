@@ -1,0 +1,32 @@
+title: Cron File Created
+id: a28412b1-dca7-579a-b24a-cd45ba998954
+status: experimental
+description: Detects new files in /etc/cron.*, /etc/crontab or the user spool.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.t1053.003
+logsource:
+    product: linux
+    category: file_event
+detection:
+    selection:
+        TargetFilename|startswith:
+        - /etc/cron.d/
+        - /etc/cron.hourly/
+        - /etc/cron.daily/
+        - /etc/cron.weekly/
+        - /etc/cron.monthly/
+        - /var/spool/cron/
+        - /etc/crontab
+    filter_main_pkg:
+        Image|endswith:
+        - /rpm
+        - /dnf
+        - /dnf5
+        - /dpkg
+    condition: selection and not filter_main_pkg
+falsepositives:
+- Administrators may do this during maintenance
+level: medium
