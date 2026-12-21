@@ -1,0 +1,33 @@
+title: Service Installed With Suspicious Image Path
+id: 2de94b3e-55fd-5390-9804-3eebe3a08da8
+status: experimental
+description: Detects event 7045 where the service binary is a shell, script host or lives in a user-writable path.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.t1543.003
+- attack.execution
+- attack.t1569.002
+logsource:
+    product: windows
+    service: system
+detection:
+    selection:
+        Provider_Name: Service Control Manager
+        EventID: 7045
+    selection_path:
+        ImagePath|contains:
+        - cmd.exe
+        - powershell
+        - pwsh
+        - mshta
+        - rundll32
+        - \Temp\
+        - \AppData\
+        - \Users\Public\
+        - '%COMSPEC%'
+    condition: selection and selection_path
+falsepositives:
+- Badly packaged software
+level: high
