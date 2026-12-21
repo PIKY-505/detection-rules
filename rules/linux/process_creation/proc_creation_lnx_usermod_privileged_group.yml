@@ -1,0 +1,29 @@
+title: User Added To Privileged Group
+id: 250358e2-7915-5590-9a47-d49cb5066f14
+status: experimental
+description: Detects a user being added to wheel, sudo, root, adm or docker (docker group equals root).
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.privilege-escalation
+- attack.persistence
+- attack.t1098
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith:
+        - /usermod
+        - /gpasswd
+    selection_group:
+        CommandLine|contains:
+        - ' wheel'
+        - ' sudo'
+        - ' root'
+        - ' adm'
+        - ' docker'
+    condition: all of selection_*
+falsepositives:
+- Administrators may do this during maintenance
+level: medium
