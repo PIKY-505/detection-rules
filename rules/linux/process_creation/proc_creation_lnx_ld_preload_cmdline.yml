@@ -1,0 +1,28 @@
+title: LD_PRELOAD Set On The Command Line
+id: 74c8b991-f52b-5747-9a55-5c4fc1966654
+status: experimental
+description: Detects processes started with LD_PRELOAD pointing to a library, used for userland rootkits and hooking.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.stealth
+- attack.persistence
+- attack.t1574.006
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection:
+        CommandLine|contains:
+        - LD_PRELOAD=
+        - export LD_PRELOAD
+    filter_main_dev:
+        CommandLine|contains:
+        - libasan
+        - libtsan
+        - libjemalloc
+        - libtcmalloc
+    condition: selection and not filter_main_dev
+falsepositives:
+- Debugging and profiling sessions
+level: medium
