@@ -1,0 +1,22 @@
+title: Event Log Cleared With Wevtutil
+id: 4991c84c-a034-5496-90a9-286da2ebc313
+status: experimental
+description: Detects wevtutil cl / clear-log.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.defense-impairment
+- attack.t1685.005
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        Image|endswith: \wevtutil.exe
+        CommandLine|contains:
+        - ' cl '
+        - clear-log
+    condition: selection
+falsepositives:
+- Lab resets
+level: high
