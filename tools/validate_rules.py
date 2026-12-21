@@ -74,6 +74,12 @@ def check_rule(path: Path, seen_ids: dict[str, Path]) -> list[str]:
     if not any(re.match(r"^attack\.t\d{4}", str(t)) for t in tags):
         errors.append("needs at least one ATT&CK technique tag (attack.tNNNN)")
 
+    fps = rule.get("falsepositives") or []
+    if not fps:
+        errors.append("falsepositives is empty (write 'Unlikely' if nothing applies)")
+    elif any(str(fp).strip().lower() == "unknown" for fp in fps):
+        errors.append("falsepositives must not be 'Unknown': describe what can trigger it")
+
     logsource = rule.get("logsource") or {}
     if not ({"product", "category", "service"} & set(logsource)):
         errors.append("logsource needs product, category or service")
