@@ -1,0 +1,36 @@
+title: PowerShell Download Cradle
+id: 7825f3a8-2fae-5436-a96d-b67080aba327
+status: experimental
+description: Detects IEX combined with a web download (Net.WebClient, Invoke-WebRequest, Invoke-RestMethod).
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.execution
+- attack.t1059.001
+- attack.command-and-control
+- attack.t1105
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith:
+        - \powershell.exe
+        - \pwsh.exe
+    selection_iex:
+        CommandLine|contains:
+        - IEX
+        - Invoke-Expression
+    selection_dl:
+        CommandLine|contains:
+        - DownloadString
+        - DownloadData
+        - Net.WebClient
+        - Invoke-WebRequest
+        - 'iwr '
+        - Invoke-RestMethod
+        - 'irm '
+    condition: all of selection_*
+falsepositives:
+- Bootstrap installers (Chocolatey, Scoop)
+level: high
