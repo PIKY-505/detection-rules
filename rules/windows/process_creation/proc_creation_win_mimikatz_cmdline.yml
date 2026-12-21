@@ -1,0 +1,27 @@
+title: Mimikatz Command Line Keywords
+id: 4b24d854-acb7-5451-b075-bdeffe579238
+status: experimental
+description: Detects Mimikatz module::command syntax on the command line.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.credential-access
+- attack.t1003.001
+- attack.t1003.002
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        CommandLine|contains:
+        - 'sekurlsa::'
+        - 'lsadump::'
+        - 'kerberos::'
+        - privilege::debug
+        - token::elevate
+        - 'crypto::'
+        - 'dpapi::'
+    condition: selection
+falsepositives:
+- Authorized security testing
+level: critical
