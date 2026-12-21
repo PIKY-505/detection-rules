@@ -1,0 +1,33 @@
+title: Shadow File Read By Command-Line Tool
+id: 8c87eff5-490d-5196-9dc2-27b39a4c61d2
+status: experimental
+description: Detects cat/less/cp/base64 and similar reading /etc/shadow or /etc/gshadow.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.credential-access
+- attack.t1003.008
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith:
+        - /cat
+        - /less
+        - /more
+        - /head
+        - /tail
+        - /cp
+        - /base64
+        - /xxd
+        - /strings
+        - /grep
+    selection_path:
+        CommandLine|contains:
+        - /etc/shadow
+        - /etc/gshadow
+    condition: all of selection_*
+falsepositives:
+- Administrators auditing password hashes
+level: high
