@@ -1,0 +1,21 @@
+title: Reflective .NET Assembly Load From Bytes
+id: 37e7d02f-732d-5782-933a-1ee17c319a42
+status: experimental
+description: Detects [Reflection.Assembly]::Load with byte arrays or base64, used to run tools in memory.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.stealth
+- attack.t1620
+logsource:
+    product: windows
+    category: ps_script
+detection:
+    selection:
+        ScriptBlockText|contains:
+        - Reflection.Assembly]::Load(
+        - Reflection.Assembly]::Load([Convert]::FromBase64String
+    condition: selection
+falsepositives:
+- Modules that embed .NET helpers
+level: medium
