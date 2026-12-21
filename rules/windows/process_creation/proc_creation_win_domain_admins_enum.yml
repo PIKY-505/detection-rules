@@ -1,0 +1,28 @@
+title: Privileged Domain Groups Enumerated
+id: 7c42a5b3-c725-54d5-a9ee-e2bdd2a90ccb
+status: experimental
+description: Detects net group queries for Domain/Enterprise Admins and AdFind usage.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.discovery
+- attack.t1087.002
+- attack.t1069.002
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_net:
+        Image|endswith:
+        - \net.exe
+        - \net1.exe
+        CommandLine|contains:
+        - domain admins
+        - enterprise admins
+        - admins. del dominio
+    selection_adfind:
+        Image|endswith: \adfind.exe
+    condition: 1 of selection_*
+falsepositives:
+- Help desk scripts
+level: medium
