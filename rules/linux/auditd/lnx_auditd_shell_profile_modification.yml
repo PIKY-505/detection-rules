@@ -1,0 +1,30 @@
+title: Shell Startup File Modified
+id: ce71acbb-d7d1-531d-becd-403b59a74f7f
+status: experimental
+description: Detects writes to /etc/profile, /etc/profile.d/, /etc/bash.bashrc or users' .bashrc/.bash_profile.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.t1546.004
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: PATH
+        name|endswith:
+        - /.bashrc
+        - /.bash_profile
+        - /.profile
+        - /.zshrc
+        - /etc/profile
+        - /etc/bash.bashrc
+        - /etc/bashrc
+    selection_profile_d:
+        type: PATH
+        name|startswith: /etc/profile.d/
+    condition: 1 of selection*
+falsepositives:
+- Users editing their own shell config
+level: low
