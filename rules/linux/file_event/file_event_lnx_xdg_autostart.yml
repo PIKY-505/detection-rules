@@ -1,0 +1,22 @@
+title: XDG Autostart Entry Created
+id: 095325b0-6cb5-574e-8850-6711dc0af020
+status: experimental
+description: Detects .desktop files written to autostart folders, which run at graphical login.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.t1547.013
+logsource:
+    product: linux
+    category: file_event
+detection:
+    selection:
+        TargetFilename|contains:
+        - /.config/autostart/
+        - /etc/xdg/autostart/
+        TargetFilename|endswith: .desktop
+    condition: selection
+falsepositives:
+- Applications enabling 'start at login'
+level: low
