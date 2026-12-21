@@ -1,0 +1,26 @@
+title: Sudoers File Modified
+id: 458298a5-d2fe-5f37-a49c-a43e722dc6c2
+status: experimental
+description: Detects writes to /etc/sudoers or /etc/sudoers.d/ (requires a watch on those paths, key 'sudoers').
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.privilege-escalation
+- attack.t1548.003
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: PATH
+        name|startswith:
+        - /etc/sudoers
+        - /etc/sudoers.d/
+        nametype:
+        - CREATE
+        - NORMAL
+    condition: selection
+falsepositives:
+- Administrators may do this during maintenance
+- visudo edits
+level: medium
