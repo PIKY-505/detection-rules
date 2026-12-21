@@ -1,0 +1,33 @@
+title: Web Server Process Spawning A Shell
+id: 6a7db652-18f0-53bc-b515-9ec8bc1f13cf
+status: experimental
+description: Detects nginx, httpd, php-fpm or Java app servers starting a shell, a strong web shell signal.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.t1505.003
+- attack.execution
+- attack.t1059.004
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_parent:
+        ParentImage|endswith:
+        - /nginx
+        - /httpd
+        - /apache2
+        - /php-fpm
+        - /lighttpd
+        - /caddy
+    selection_child:
+        Image|endswith:
+        - /bash
+        - /sh
+        - /dash
+        - /zsh
+    condition: all of selection_*
+falsepositives:
+- CGI scripts that legitimately shell out
+level: high
