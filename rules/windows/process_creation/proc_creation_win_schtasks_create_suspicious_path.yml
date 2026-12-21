@@ -1,0 +1,29 @@
+title: Scheduled Task Created Running From User-Writable Path
+id: 65cc28c0-6d8c-5e80-b3ca-a9493a030be7
+status: experimental
+description: Detects schtasks /create whose action lives in Temp, AppData, Public or ProgramData.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.execution
+- attack.t1053.005
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith: \schtasks.exe
+        CommandLine|contains: /create
+    selection_path:
+        CommandLine|contains:
+        - \AppData\
+        - \Temp\
+        - \Users\Public\
+        - \ProgramData\
+        - '%TEMP%'
+        - '%APPDATA%'
+    condition: all of selection_*
+falsepositives:
+- Per-user updaters (some browsers, Teams)
+level: medium
