@@ -1,0 +1,36 @@
+title: Systemd Unit File Created
+id: cb7fe1fd-9e6c-5cb6-8f90-9864da7c4ee7
+status: experimental
+description: Detects new unit files in system or per-user systemd directories.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.t1543.002
+logsource:
+    product: linux
+    category: file_event
+detection:
+    selection:
+        TargetFilename|contains:
+        - /etc/systemd/system/
+        - /.config/systemd/user/
+        - /usr/lib/systemd/system/
+        - /run/systemd/system/
+        TargetFilename|endswith:
+        - .service
+        - .timer
+        - .socket
+        - .path
+    filter_main_pkg:
+        Image|endswith:
+        - /rpm
+        - /dnf
+        - /dnf5
+        - /apt
+        - /dpkg
+        - /systemd
+    condition: selection and not filter_main_pkg
+falsepositives:
+- Administrators may do this during maintenance
+level: medium
