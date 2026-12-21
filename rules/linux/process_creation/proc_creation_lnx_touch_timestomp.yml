@@ -1,0 +1,26 @@
+title: File Timestamps Copied Or Set With Touch
+id: 6725ada1-6383-5a93-8d8d-bbf26298fa1d
+status: experimental
+description: Detects touch -r / -t / -d used to fake file timestamps.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.stealth
+- attack.t1070.006
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith: /touch
+    selection_flag:
+        CommandLine|contains:
+        - ' -r '
+        - ' --reference'
+        - ' -t '
+        - ' -d '
+        - ' --date'
+    condition: all of selection_*
+falsepositives:
+- Build systems and make-based workflows
+level: low
