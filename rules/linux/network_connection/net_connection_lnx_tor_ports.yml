@@ -1,0 +1,27 @@
+title: Connection To Common Tor Ports
+id: 310c8cb8-a146-5cb4-ace4-4f6816aa01f5
+status: experimental
+description: Detects outbound connections to ports used by Tor relays and SOCKS (9001, 9030, 9050, 9150).
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.command-and-control
+- attack.t1090.003
+logsource:
+    product: linux
+    category: network_connection
+detection:
+    selection:
+        DestinationPort:
+        - 9001
+        - 9030
+        - 9050
+        - 9150
+        Initiated: 'true'
+    filter_main_local:
+        DestinationIp|cidr:
+        - 127.0.0.0/8
+    condition: selection and not filter_main_local
+falsepositives:
+- Other services on the same ports
+level: medium
