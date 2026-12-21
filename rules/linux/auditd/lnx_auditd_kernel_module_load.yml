@@ -1,0 +1,27 @@
+title: Kernel Module Loaded
+id: c64ad3dc-96a7-533c-b03f-62000c58d6a9
+status: experimental
+description: 'Detects init_module/finit_module syscalls (audit rule: -a always,exit -S init_module,finit_module -k modules).'
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.t1547.006
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: SYSCALL
+        syscall:
+        - init_module
+        - finit_module
+    filter_main_modprobe:
+        exe:
+        - /usr/bin/kmod
+        - /usr/sbin/modprobe
+        - /usr/bin/modprobe
+    condition: selection and not filter_main_modprobe
+falsepositives:
+- DKMS builds (NVIDIA, VirtualBox)
+level: medium
