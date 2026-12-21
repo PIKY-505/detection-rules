@@ -1,0 +1,30 @@
+title: Executable Bit Set On File In World-Writable Directory
+id: 60d65cc1-8cf7-5929-b225-21c7cded914c
+status: experimental
+description: Detects chmod +x on files under /tmp, /var/tmp or /dev/shm, usually right before a dropped payload runs.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.stealth
+- attack.t1222.002
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith: /chmod
+    selection_mode:
+        CommandLine|contains:
+        - +x
+        - '777'
+        - '755'
+        - '700'
+    selection_path:
+        CommandLine|contains:
+        - /tmp/
+        - /var/tmp/
+        - /dev/shm/
+    condition: all of selection_*
+falsepositives:
+- Build systems and installers that unpack into /tmp
+level: medium
