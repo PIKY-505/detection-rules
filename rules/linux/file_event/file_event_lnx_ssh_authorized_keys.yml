@@ -1,0 +1,27 @@
+title: Authorized Keys File Written
+id: fa75cfaa-cbdc-5164-995b-70c5e2bc91b2
+status: experimental
+description: Detects writes to any authorized_keys file by a process other than sshd tooling.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.t1098.004
+logsource:
+    product: linux
+    category: file_event
+detection:
+    selection:
+        TargetFilename|endswith:
+        - /.ssh/authorized_keys
+        - /.ssh/authorized_keys2
+    filter_main_tools:
+        Image|endswith:
+        - /ssh-copy-id
+        - /cloud-init
+        - /google_guest_agent
+        - /waagent
+    condition: selection and not filter_main_tools
+falsepositives:
+- Users adding their own keys by hand
+level: medium
