@@ -1,0 +1,22 @@
+title: Local User Account Created
+id: 6c07e044-0809-58f5-9a2e-4dded9e3de72
+status: experimental
+description: Detects useradd/adduser. On a workstation or a server without central identity this should be rare.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.t1136.001
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection:
+        Image|endswith:
+        - /useradd
+        - /adduser
+    condition: selection
+falsepositives:
+- Administrators may do this during maintenance
+- Package post-install scripts creating service users
+level: low
