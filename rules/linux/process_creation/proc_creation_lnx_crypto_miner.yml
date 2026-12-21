@@ -1,0 +1,25 @@
+title: Cryptocurrency Miner Command Line
+id: 8b16015b-5a08-5fa0-8ca6-a77da840317a
+status: experimental
+description: Detects miner command lines (stratum pool URLs, xmrig options).
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.impact
+- attack.t1496
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection:
+        CommandLine|contains:
+        - stratum+tcp://
+        - stratum+ssl://
+        - stratum2+tcp://
+        - --donate-level
+        - --randomx-mode
+        - -o pool.
+    condition: selection
+falsepositives:
+- Intentional mining
+level: high
