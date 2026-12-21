@@ -1,0 +1,28 @@
+title: Udev Rule Created
+id: 90112ba4-fe15-573a-9e4d-b6a1f91bb7e7
+status: experimental
+description: Detects new udev rules, which can run a program when a device event fires (persistence).
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.t1546
+logsource:
+    product: linux
+    category: file_event
+detection:
+    selection:
+        TargetFilename|startswith:
+        - /etc/udev/rules.d/
+        - /usr/lib/udev/rules.d/
+        - /lib/udev/rules.d/
+    filter_main_pkg:
+        Image|endswith:
+        - /rpm
+        - /dnf
+        - /dnf5
+        - /dpkg
+    condition: selection and not filter_main_pkg
+falsepositives:
+- Hardware drivers installed outside the package manager
+level: medium
