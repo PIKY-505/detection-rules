@@ -1,0 +1,25 @@
+title: Indirect Command Execution Via Forfiles Or Pcalua
+id: 0e816ddc-391a-5de8-b786-dd1c3fa2fb78
+status: experimental
+description: Detects forfiles /c and pcalua -a used to start programs through a trusted binary.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.stealth
+- attack.t1202
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_forfiles:
+        Image|endswith: \forfiles.exe
+        CommandLine|contains:
+        - '/c '
+        - '-c '
+    selection_pcalua:
+        Image|endswith: \pcalua.exe
+        CommandLine|contains: ' -a '
+    condition: 1 of selection_*
+falsepositives:
+- Cleanup scripts using forfiles to delete old files
+level: medium
