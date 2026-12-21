@@ -1,0 +1,32 @@
+title: Connection To Common Mining Pool Ports
+id: 5cc67b6a-1609-54d9-b799-72e8e6d83655
+status: experimental
+description: Detects outbound connections to ports used by stratum mining pools from non-browser processes.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.impact
+- attack.t1496
+logsource:
+    product: linux
+    category: network_connection
+detection:
+    selection:
+        DestinationPort:
+        - 3333
+        - 4444
+        - 5555
+        - 7777
+        - 14444
+        - 45700
+        Initiated: 'true'
+    filter_main_browsers:
+        Image|endswith:
+        - /firefox
+        - /chrome
+        - /chromium
+        - /brave
+    condition: selection and not filter_main_browsers
+falsepositives:
+- Other services listening on these ports (4444 is also common for C2 and tests)
+level: medium
