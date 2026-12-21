@@ -1,0 +1,30 @@
+title: PowerShell History File Deleted
+id: 1d818bce-c6bc-571c-822a-74674ab5f714
+status: experimental
+description: Detects removal of ConsoleHost_history.txt or disabling PSReadLine history.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.stealth
+- attack.t1070.003
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection_delete:
+        CommandLine|contains: ConsoleHost_history
+    selection_verb:
+        CommandLine|contains:
+        - Remove-Item
+        - 'del '
+        - 'rm '
+        - Clear-Content
+    selection_psreadline:
+        CommandLine|contains|all:
+        - Set-PSReadlineOption
+        - HistorySaveStyle
+        - SaveNothing
+    condition: selection_delete and selection_verb or selection_psreadline
+falsepositives:
+- Users clearing their own history
+level: medium
