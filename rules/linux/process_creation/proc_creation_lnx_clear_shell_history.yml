@@ -1,0 +1,28 @@
+title: Shell History Cleared Or Disabled
+id: fca246ce-13be-5e90-8eb0-da96dce70907
+status: experimental
+description: Detects attempts to wipe or stop recording shell history.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.stealth
+- attack.t1070.003
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection:
+        CommandLine|contains:
+        - history -c
+        - unset HISTFILE
+        - HISTFILE=/dev/null
+        - HISTSIZE=0
+        - rm .bash_history
+        - rm ~/.bash_history
+        - '> ~/.bash_history'
+        - ln -sf /dev/null ~/.bash_history
+        - set +o history
+    condition: selection
+falsepositives:
+- Users clearing their own history on purpose
+level: high
