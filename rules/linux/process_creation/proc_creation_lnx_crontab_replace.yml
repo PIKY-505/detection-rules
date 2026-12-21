@@ -1,0 +1,27 @@
+title: Crontab Replaced From Stdin Or File
+id: 095f0a55-8839-595e-b2df-5e92e05318e1
+status: experimental
+description: Detects crontab loading a whole new table from stdin or a file, a quick way to drop cron persistence.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.t1053.003
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith: /crontab
+    selection_stdin:
+        CommandLine|endswith: ' -'
+    selection_file:
+        CommandLine|contains:
+        - /tmp/
+        - /dev/shm/
+        - /var/tmp/
+    condition: selection_img and 1 of selection_stdin or selection_img and selection_file
+falsepositives:
+- Administrators may do this during maintenance
+- Configuration management (Ansible, Puppet)
+level: medium
