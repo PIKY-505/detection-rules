@@ -1,0 +1,30 @@
+title: Privileged Container Or Host Root Mount
+id: 3091af44-99d9-5652-a0c3-7610d1f146a0
+status: experimental
+description: Detects docker/podman run with --privileged, host PID namespace or the host / mounted, the usual container escape setup.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.privilege-escalation
+- attack.t1611
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith:
+        - /docker
+        - /podman
+    selection_run:
+        CommandLine|contains: ' run '
+    selection_flag:
+        CommandLine|contains:
+        - --privileged
+        - --pid=host
+        - -v /:/
+        - --volume /:/
+        - --mount type=bind,source=/,
+    condition: all of selection_*
+falsepositives:
+- Monitoring agents (cAdvisor, node exporters) run privileged on purpose
+level: high
