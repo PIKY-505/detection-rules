@@ -1,0 +1,20 @@
+title: Job Scheduled With At
+id: 952125cb-e334-53b8-a6b0-88bc9abd3c0a
+status: experimental
+description: Detects at scheduling a one-off job; rarely used legitimately on modern hosts.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.execution
+- attack.t1053.002
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection:
+        Image|endswith: /at
+    condition: selection
+falsepositives:
+- Administrators may do this during maintenance
+level: low
