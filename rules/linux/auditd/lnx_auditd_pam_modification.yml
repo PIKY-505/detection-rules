@@ -1,0 +1,25 @@
+title: PAM Configuration Or Module Modified
+id: a2e269d2-7ff2-533e-aefa-6b1da6408cb7
+status: experimental
+description: Detects writes to /etc/pam.d/ or PAM module directories, used to backdoor authentication.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.credential-access
+- attack.persistence
+- attack.t1556.003
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: PATH
+        name|startswith:
+        - /etc/pam.d/
+        - /usr/lib64/security/
+        - /lib/security/
+        - /lib/x86_64-linux-gnu/security/
+    condition: selection
+falsepositives:
+- Package updates (filter on rpm/dnf/apt processes)
+level: medium
