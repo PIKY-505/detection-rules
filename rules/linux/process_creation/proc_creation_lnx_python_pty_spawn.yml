@@ -1,0 +1,23 @@
+title: Python PTY Shell Upgrade
+id: 16948f4d-4bf7-5b3e-b120-54245f9707d0
+status: experimental
+description: Detects pty.spawn used to upgrade a dumb reverse shell into an interactive TTY.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.execution
+- attack.t1059.006
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_img:
+        Image|contains: /python
+    selection_cmd:
+        CommandLine|contains|all:
+        - pty
+        - spawn
+    condition: all of selection_*
+falsepositives:
+- Developers testing pty in scripts
+level: high
