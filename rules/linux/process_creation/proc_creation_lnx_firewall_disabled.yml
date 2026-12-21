@@ -1,0 +1,33 @@
+title: Host Firewall Stopped Or Flushed
+id: c80645b3-a345-5553-9bf1-0707f0219311
+status: experimental
+description: Detects firewalld/nftables/ufw being stopped or the ruleset flushed.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.defense-impairment
+- attack.t1686
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_systemctl:
+        Image|endswith: /systemctl
+        CommandLine|contains:
+        - stop firewalld
+        - disable firewalld
+        - stop nftables
+        - disable nftables
+        - stop ufw
+        - disable ufw
+    selection_flush:
+        CommandLine|contains:
+        - iptables -F
+        - iptables --flush
+        - nft flush ruleset
+        - ufw disable
+        - firewall-cmd --panic-off
+    condition: 1 of selection_*
+falsepositives:
+- Administrators may do this during maintenance
+level: high
