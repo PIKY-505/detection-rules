@@ -1,0 +1,30 @@
+title: Accessibility Binary Debugger Set (Sticky Keys Backdoor)
+id: e6d93753-e74a-557e-b091-2d5d8333213b
+status: experimental
+description: Detects Image File Execution Options debuggers set on sethc, utilman, osk, magnify, narrator or displayswitch.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.persistence
+- attack.privilege-escalation
+- attack.t1546.008
+logsource:
+    product: windows
+    category: process_creation
+detection:
+    selection:
+        CommandLine|contains|all:
+        - Image File Execution Options
+        - Debugger
+    selection_target:
+        CommandLine|contains:
+        - sethc.exe
+        - utilman.exe
+        - osk.exe
+        - magnify.exe
+        - narrator.exe
+        - displayswitch.exe
+    condition: selection and selection_target
+falsepositives:
+- Unlikely
+level: critical
