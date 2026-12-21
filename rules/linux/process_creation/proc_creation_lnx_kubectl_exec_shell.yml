@@ -1,0 +1,27 @@
+title: Interactive Shell Opened In A Pod
+id: cccb5389-708c-5150-a1a2-0c93bea6d031
+status: experimental
+description: Detects kubectl exec -it with a shell, worth reviewing in production clusters.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.execution
+- attack.t1609
+logsource:
+    product: linux
+    category: process_creation
+detection:
+    selection_img:
+        Image|endswith: /kubectl
+    selection_exec:
+        CommandLine|contains: ' exec '
+    selection_shell:
+        CommandLine|contains:
+        - /bin/sh
+        - /bin/bash
+        - ' sh'
+        - ' bash'
+    condition: all of selection_*
+falsepositives:
+- Developers debugging their own namespaces
+level: low
