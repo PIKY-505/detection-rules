@@ -23,7 +23,9 @@ detection:
         - \ProgramData\
         - '%TEMP%'
         - '%APPDATA%'
-    condition: all of selection_*
+    filter_optional_onedrive:
+        CommandLine|contains: OneDriveStandaloneUpdater
+    condition: all of selection_* and not 1 of filter_optional_*
 falsepositives:
 - Per-user updaters (some browsers, Teams)
 level: medium
