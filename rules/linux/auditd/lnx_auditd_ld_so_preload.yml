@@ -1,0 +1,21 @@
+title: Global LD Preload File Modified
+id: 76cccba7-d6a5-5934-be66-34933f4ef6e2
+status: experimental
+description: Detects writes to /etc/ld.so.preload, which injects a library into every dynamically linked process.
+author: PIKY-505
+date: '2026-12-21'
+tags:
+- attack.stealth
+- attack.persistence
+- attack.t1574.006
+logsource:
+    product: linux
+    service: auditd
+detection:
+    selection:
+        type: PATH
+        name: /etc/ld.so.preload
+    condition: selection
+falsepositives:
+- Rare; some EDR or memory allocators
+level: high
